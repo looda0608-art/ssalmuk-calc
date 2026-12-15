@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>쌀먹 계산기 | MMORPG 통합 쌀먹 순수익·전기세 계산기 (오딘·리니지M·리니지W·나이트크로우)</title>
+<meta name="description" content="게임머니 시세에서 인게임 거래소 수수료 5%, 바로템·아이템베이 중개 수수료, 24시간 PC 전기세(한전 주택용 누진 3구간 + 부가세·기금 13.7%)까지 모두 빼고 계정 수·기기별 월 실수령 순수익과 손익분기 다이아를 바로 계산합니다. 오딘: 발할라 라이징, 오딘Q: 발키리스콜, 리니지M, 리니지W, 리니지2M, 나이트 크로우, 로드나인 프리셋 지원.">
+<meta name="keywords" content="쌀먹 계산기, 쌀먹 순수익, 게임머니 시세, 다이아 시세, 오딘 쌀먹, 오딘Q 쌀먹, 리니지M 쌀먹, 리니지W 쌀먹, 나이트크로우 쌀먹, 로드나인 쌀먹, 바로템 수수료, 아이템베이 수수료, 다계정 전기세, 한전 누진세 계산, PC 전기요금 계산기, 손익분기 다이아">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="쌀먹 계산기">
+<meta name="theme-color" content="#080b10">
+<link rel="canonical" href="https://looda0608-art.github.io/ssalmuk-calc/">
+
+<!-- 검색엔진 소유확인: 서치콘솔에서 받은 값으로 교체하면 됩니다.
+<meta name="google-site-verification" content="">
+<meta name="naver-site-verification" content="">
+-->
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="쌀먹 계산기">
+<meta property="og:title" content="쌀먹 계산기 | MMORPG 통합 쌀먹 순수익·전기세 계산기">
+<meta property="og:description" content="게임 수수료 5% · 중개 수수료 5%+1,000원 · 24시간 PC 전기세까지 빼고 진짜 손에 남는 월 순수익과 손익분기 다이아를 계산합니다.">
+<meta property="og:url" content="https://looda0608-art.github.io/ssalmuk-calc/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="쌀먹 계산기 | MMORPG 통합 쌀먹 순수익·전기세 계산기">
+<meta name="twitter:description" content="게임머니 시세에서 수수료·전기세를 모두 빼고 월 실수령 순수익을 실시간 계산.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1220'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle'%3E%F0%9F%92%B0%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "쌀먹 계산기",
+      "alternateName": "MMORPG 통합 쌀먹 순수익 계산기",
+      "url": "https://looda0608-art.github.io/ssalmuk-calc/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android, iOS, Windows, macOS",
+      "inLanguage": "ko",
+      "description": "게임머니 시세에서 인게임 거래소 수수료, 중개 플랫폼 수수료, 출금 수수료, PC 전기세(한전 주택용 누진)를 차감해 월 실수령 순수익과 손익분기 다이아를 계산하는 무료 웹 계산기.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "오딘·오딘Q·리니지M·리니지W·리니지2M·나이트크로우·로드나인 프리셋",
+        "인게임 거래소 수수료 차감",
+        "바로템·아이템베이·매니아·직거래 중개 수수료와 출금 수수료",
+        "PC 소비전력·가동시간·계정 수 기반 전기세 자동 계산",
+        "한전 주택용 누진 3구간 + 부가세 10% + 전력산업기반기금 3.7%",
+        "손익분기 다이아와 결과 요약 복사"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "쌀먹 실수령은 총매출의 몇 퍼센트인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "인게임 거래소 수수료 5%와 중개 플랫폼 수수료 5%를 차감하면 총매출의 약 90%가 남고, 여기서 출금 수수료(회당 1,000원)와 PC 전기세를 빼면 실제 순수익은 보통 80~88% 수준입니다. 다계정으로 월매출이 클수록 출금 수수료 비중은 작아집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "24시간 PC를 켜두면 한 달 전기세가 얼마나 나오나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "소비전력 250W 게이밍 데스크탑을 하루 24시간 한 달(720시간) 가동하면 월 180kWh를 쓰고, 주택용 누진 2구간(214.6원/kWh) 기준 부가세와 전력산업기반기금을 포함해 약 4만 7천 원입니다. 미니PC(40W)라면 월 29kWh, 약 7,500원 수준입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "누진 3구간이면 전기세가 얼마나 더 드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3구간 전력량요금은 307.3원/kWh로 1구간(120.0원)의 2.5배가 넘고 기본요금도 1,600원에서 7,300원으로 올라갑니다. 부가세·기금까지 더하면 1kWh당 실제 부담은 약 366원이므로, 3구간 가정에서 250W PC를 24시간 돌리면 월 6만 5천 원 이상이 전기세로 나갑니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계정 수를 늘리면 전기세도 같이 늘어나나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한 대의 PC에서 여러 계정을 동시에 돌리는 멀티클라이언트 방식이라면 PC 대수를 1대로 두고 계정 수만 늘리면 됩니다. 전기세는 PC 대수와 소비전력으로만 계산되므로 계정을 늘릴수록 계정당 전기세 부담은 줄어듭니다. PC를 한 대 더 추가할 때만 대수를 2대로 바꿔 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "손익분기 다이아는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전기세 본전은 월 전기세를 30일로 나눈 하루 비용을, 수수료를 뺀 뒤 남는 비율로 나누고 시세를 곱해 구합니다. 출금 수수료까지 회수하는 전체 손익분기 다이아도 함께 표시되므로, 그보다 많이 벌면 순수익이 플러스입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">MMORPG 통합 · 실시간 계산</span>
+    <h1>쌀먹 <span class="grad">순수익 계산기</span></h1>
+    <p class="lead">게임머니 시세에서 <b>인게임 거래소 수수료</b> → <b>중개 수수료</b> → <b>PC 전기세</b>까지 전부 빼고, 진짜 손에 남는 돈을 계산합니다.</p>
+    <ul class="pills">
+      <li>게임 8종 프리셋</li>
+      <li>한전 주택용 누진 반영</li>
+      <li>손익분기 다이아</li>
+    </ul>
+  </header>
+
+  <main class="layout">
+    <div class="col-in">
+      <!-- 1. 게임 선택 -->
+      <section class="card" id="sec-game">
+        <h2><span class="num">1</span> 게임 선택</h2>
+        <p class="hint">게임을 고르면 재화명·거래소 수수료(5%)·시세 단위가 자동으로 맞춰집니다.</p>
+        <div class="chips" id="gameTabs" role="tablist" aria-label="게임 선택"></div>
+        <label class="field only-custom" id="customCurrencyWrap" hidden>
+          <span>재화명</span>
+          <input type="text" id="currencyName" value="다이아" maxlength="12" placeholder="예: 다이아, 아데나">
+        </label>
+      </section>
+
+      <!-- 2. 수익 입력 -->
+      <section class="card" id="sec-profit">
+        <h2><span class="num">2</span> 수익 입력</h2>
+        <div class="grid">
+          <label class="field">
+            <span>계정 1개당 일일 획득량 <em id="unitDia">(다이아)</em></span>
+            <input type="text" id="dailyDia" inputmode="numeric" autocomplete="off" value="3000">
+          </label>
+
+          <div class="field">
+            <span>운영 계정 수</span>
+            <div class="stepper">
+              <button type="button" id="accMinus" aria-label="계정 수 줄이기">−</button>
+              <output id="accOut">3</output>
+              <button type="button" id="accPlus" aria-label="계정 수 늘리기">+</button>
+            </div>
+            <div class="chips mini" id="accQuick">
+              <button type="button" data-acc="1">1</button>
+              <button type="button" data-acc="3">3</button>
+              <button type="button" data-acc="5">5</button>
+              <button type="button" data-acc="10">10</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>시세 <em id="unitPriceLabel">1,000다이아당 (원)</em></span>
+            <input type="text" id="unitPrice" inputmode="numeric" autocomplete="off" value="4000">
+          </label>
+
+          <div class="field">
+            <span>시세 단위</span>
+            <div class="seg" id="unitToggle">
+              <button type="button" data-unit="1000" class="on">1,000개당</button>
+              <button type="button" data-unit="100">100개당</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>인게임 거래소 수수료 (%)</span>
+            <input type="text" id="exchangeFee" inputmode="decimal" autocomplete="off" value="5">
+          </label>
+
+          <div class="field">
+            <span>일일 합계</span>
+            <output class="out" id="diaDay">9,000 다이아</output>
+            <span class="sub" id="diaMonth">월 270,000 다이아</span>
+          </div>
+        </div>
+        <p class="hint warn" id="priceHint">시세는 게임별 예시값입니다. 바로템·아이템베이 실제 시세로 바꿔 주세요.</p>
+      </section>
+
+      <!-- 3. 중개 플랫폼 -->
+      <section class="card" id="sec-broker">
+        <h2><span class="num">3</span> 중개 플랫폼 수수료</h2>
+        <p class="hint">게임머니를 현금으로 바꿀 때 쓰는 거래처를 고르세요.</p>
+        <div class="chips" id="brokerTabs"></div>
+        <div class="grid">
+          <label class="field">
+            <span>중개 수수료 (%)</span>
+            <input type="text" id="brokerFee" inputmode="decimal" autocomplete="off" value="5">
+          </label>
+          <label class="field">
+            <span>출금 수수료 (원/회)</span>
+            <input type="text" id="withdrawFee" inputmode="numeric" autocomplete="off" value="1000">
+          </label>
+          <label class="field">
+            <span>월 출금 횟수</span>
+            <input type="text" id="withdrawCount" inputmode="numeric" autocomplete="off" value="4">
+          </label>
+          <div class="field">
+            <span>월 출금 수수료 합계</span>
+            <output class="out" id="withdrawTotal">4,000 원</output>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 전기세 -->
+      <section class="card" id="sec-power">
+        <h2><span class="num">4</span> PC 전기세 (한전 누진)</h2>
+        <p class="hint">24시간 돌리는 PC가 실제로 잡아먹는 전기요금을 계산합니다.</p>
+        <div class="chips" id="deviceTabs"></div>
+
+        <div class="grid">
+          <label class="field">
+            <span>소비전력 (W)</span>
+            <input type="text" id="pcW" inputmode="numeric" autocomplete="off" value="250">
+          </label>
+          <label class="field">
+            <span>PC 대수</span>
+            <input type="text" id="pcCount" inputmode="numeric" autocomplete="off" value="1">
+          </label>
+
+          <div class="field span2">
+            <span>일일 가동시간 <b id="hoursOut">24시간</b></span>
+            <input type="range" id="hours" min="1" max="24" step="1" value="24" aria-label="일일 가동시간">
+            <div class="chips mini" id="hoursQuick">
+              <button type="button" data-h="24">24h</button>
+              <button type="button" data-h="12">12h</button>
+              <button type="button" data-h="8">8h</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>한전 주택용 누진 구간</span>
+            <select id="tier">
+              <option value="1">1구간 · 200kWh 이하 (120.0원)</option>
+              <option value="2" selected>2구간 · 201~400kWh (214.6원)</option>
+              <option value="3">3구간 · 400kWh 초과 (307.3원)</option>
+            </select>
+          </label>
+
+          <div class="field">
+            <span>월 예상 사용량</span>
+            <output class="out" id="kwhOut">180 kWh</output>
+            <span class="sub">부가세 10% · 기금 3.7% 포함</span>
+          </div>
+        </div>
+
+        <details class="more">
+          <summary>더 정확하게 계산하기 (가구 전체 사용량 입력)</summary>
+          <div class="grid">
+            <label class="field">
+              <span>PC 제외 가구 월 사용량 (kWh)</span>
+              <input type="text" id="houseKwh" inputmode="numeric" autocomplete="off" placeholder="예: 250">
+            </label>
+            <div class="field">
+              <span>적용 방식</span>
+              <output class="out small" id="exactOut">구간 단가 방식</output>
+              <span class="sub">가구 사용량을 넣으면 누진 경계·기본요금 인상까지 반영합니다.</span>
+            </div>
+          </div>
+        </details>
+      </section>
+
+    </div>
+
+      <!-- 결과 (모바일: 입력 아래) -->
+      <section class="card result" id="sec-result">
+        <div class="result-head">
+          <h2><span class="num">5</span> 월 실수령 결과</h2>
+          <span class="live"><i></i>실시간</span>
+        </div>
+
+        <div class="net">
+          <span class="net-label">월 실수령 순수익</span>
+          <strong id="netMonth" aria-live="polite">—</strong>
+          <div class="net-sub">
+            <span>일 <b id="netDay">—</b></span>
+            <span>계정 1개당 월 <b id="netAcc">—</b></span>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="k">가동 1시간당</span>
+            <b id="netHour">—</b>
+          </div>
+          <div class="stat">
+            <span class="k">2026 최저임금 대비</span>
+            <b id="minwage">—</b>
+          </div>
+          <div class="stat">
+            <span class="k">수수료·전기 비중</span>
+            <b id="costRate">—</b>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <div class="brow"><span>월 총매출</span><b id="bGross">—</b></div>
+          <div class="brow minus"><span>게임 거래소 수수료</span><b id="bEx">—</b></div>
+          <div class="brow minus"><span>중개 수수료</span><b id="bBr">—</b></div>
+          <div class="brow minus"><span>출금 수수료</span><b id="bWd">—</b></div>
+          <div class="brow minus"><span>PC 전기세</span><b id="bEl">—</b></div>
+          <div class="brow total"><span>순수익</span><b id="bNet">—</b></div>
+        </div>
+
+        <div class="bep">
+          <div class="bep-card">
+            <span class="k">전기세 본전 다이아/일</span>
+            <b id="bepDia">—</b>
+            <span class="sub" id="bepDiaSub"></span>
+          </div>
+          <div class="bep-card">
+            <span class="k">전체 손익분기 다이아/일</span>
+            <b id="bepAll">—</b>
+            <span class="sub" id="bepAllSub"></span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="copy" id="copyBtn">결과 요약 복사</button>
+          <button type="button" class="reset" id="resetBtn">초기화</button>
+        </div>
+        <p class="footnote">월 30일 가동 기준 · 한전 주택용 전력(저압) 누진제 · 부가세 10% + 전력산업기반기금 3.7% 반영 · 참고용 추정치</p>
+      </section>
+  </main>
+
+  <!-- 안내 콘텐츠 -->
+  <section class="guide" id="guide">
+    <h2>쌀먹 수수료 구조, 어디서 새는지 먼저 보기</h2>
+    <p>쌀먹에서 "벌었다"는 숫자는 거의 항상 <b>총매출</b>입니다. 손에 남는 돈은 그 뒤에 네 번 깎입니다.</p>
+
+    <div class="flow">
+      <div class="step"><span class="s">①</span><b>총매출</b><i>다이아 × 시세</i></div>
+      <div class="step"><span class="s">②</span><b>게임 거래소</b><i>보통 5%</i></div>
+      <div class="step"><span class="s">③</span><b>중개 플랫폼</b><i>5% + 출금 1,000원</i></div>
+      <div class="step"><span class="s">④</span><b>PC 전기세</b><i>누진 307.3원/kWh</i></div>
+      <div class="step last"><span class="s">⑤</span><b>실수령</b><i>보통 매출의 80~88%</i></div>
+    </div>
+
+    <details class="acc" open>
+      <summary>게임 거래소 수수료와 중개 수수료는 왜 두 번 떼나요?</summary>
+      <div>
+        <p>게임 안에서 다이아를 골드로 바꾸거나 거래소에 올릴 때 <b>게임사가 5%</b>를 가져갑니다. 그 다음 골드나 계정을 현금으로 사 가는 <b>중개 플랫폼(바로템·아이템베이·매니아)이 다시 5%</b>를 떼고, 정산금을 계좌로 받을 때 <b>출금 수수료 1,000원</b>이 붙습니다. 그래서 총매출 100만 원이면 실제로는 90만 원 남짓이 남고, 여기서 전기세를 빼면 80만 원대 후반이 됩니다.</p>
+        <p>중개 수수료는 판매 글을 거래처에 맡기는 구조라 <b>직거래(0%)</b>로 돌리면 5%를 아낄 수 있지만, 사기·입금 지연 위험을 본인이 떠안게 됩니다. 계산기에서 <b>직거래</b>를 눌러 비교해 보세요.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>24시간 PC 전기세, 게임별로 얼마나 나올까</summary>
+      <div>
+        <p>소비전력을 720시간(30일 × 24시간) 곱하면 월 사용량이 나옵니다. 여기에 구간 단가와 기후환경요금 9원, 연료비조정요금 5원을 더하고 부가세 10%와 전력산업기반기금 3.7%를 붙이면 실청구액과 거의 같아집니다.</p>
+        <ul>
+          <li><b>게이밍 데스크탑 250W</b> → 월 180kWh · 2구간 약 4만 7천 원</li>
+          <li><b>일반 데스크탑 150W</b> → 월 108kWh · 2구간 약 2만 8천 원</li>
+          <li><b>게이밍 노트북 90W</b> → 월 65kWh · 2구간 약 1만 7천 원</li>
+          <li><b>미니PC·저전력 40W</b> → 월 29kWh · 2구간 약 7,500원</li>
+        </ul>
+        <p>같은 PC라도 <b>누진 3구간(400kWh 초과)</b>에 들어가면 1kWh당 부담이 366원 수준으로 뛰어 전기세가 두 배 가까이 됩니다. 이미 3구간인 집이라면 미니PC로 갈아타는 것만으로 월 5만 원 이상 차이가 납니다.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>전기세 절약 팁 7가지 (실제로 효과 큰 순서)</summary>
+      <div>
+        <ol>
+          <li><b>GPU 전력 제한</b> — 애프터버너에서 Power Limit 70~80%로 낮추면 프레임은 거의 그대로, 소비전력은 50~70W 줄어듭니다. 24시간 기준 월 1만 원 이상 차이.</li>
+          <li><b>다계정은 한 PC에서</b> — 계정 수를 늘릴 때 PC를 늘리지 마세요. 전기세는 PC 대수에 붙습니다.</li>
+          <li><b>모니터·스피커 끄기</b> — 화면을 볼 일이 없다면 모니터 전원을 끄는 것만으로 30W 안팎이 사라집니다.</li>
+          <li><b>절전 옵션 해제</b> — 화면 보호기·자동 절전이 게임을 끊지 않게 하고, 대신 CPU 최대 프로세서 상태를 90%로 낮춥니다.</li>
+          <li><b>미니PC·저전력 CPU</b> — 쌀먹만 돌린다면 40W급 미니PC가 데스크탑보다 전기세가 5분의 1입니다.</li>
+          <li><b>누진 경계 관리</b> — 400kWh 근처라면 한 달만 사용량을 조금 줄여도 기본요금 5,700원이 사라집니다.</li>
+          <li><b>에너지캐시백·복지할인</b> — 한전 에너지캐시백, 주거급여·복지할인 대상이면 신청만으로 고지서가 내려갑니다.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>손익분기 다이아는 어떻게 읽나요</summary>
+      <div>
+        <p>결과 카드의 <b>전기세 본전 다이아/일</b>은 "PC를 켜서 나간 전기요금을 겨우 메우는 하루 획득량"입니다. 이보다 적게 벌면 일할수록 손해입니다. <b>전체 손익분기</b>는 출금 수수료까지 회수하는 선이고, 이 선을 넘는 순간부터가 진짜 수익입니다.</p>
+        <p>계산기는 수수료를 뺀 뒤 남는 비율(약 0.9 × 0.95)로 나누고 시세를 곱해서 이 값을 구합니다. 시세가 떨어지면 손익분기 다이아는 그만큼 올라갑니다.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>시세 단위(100개당 / 1,000개당)를 헷갈리지 않으려면</summary>
+      <div>
+        <p>거래 글은 대부분 <b>1,000다이아당 얼마</b>로 씁니다. 오딘처럼 다이아가 비싼 게임은 <b>100다이아당</b>으로 적는 경우도 있어서, 단위를 잘못 넣으면 결과가 10배 차이 납니다. 시세를 넣기 전에 거래 글의 기준 개수를 꼭 확인하고, 계산기 상단의 <b>시세 단위</b> 토글을 그 기준에 맞춰 주세요.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>계정 정지·약관 위반 위험은 어떻게 되나요</summary>
+      <div>
+        <p>대부분의 국내 MMORPG는 <b>계정 대여·양도, 현금 거래, 매크로·다클라이언트</b>를 약관에서 금지합니다. 적발되면 계정 정지나 재화 회수가 될 수 있고, 그때까지의 수익과 계정 가치를 한 번에 잃습니다. 이 계산기는 수익 구조를 파악하기 위한 도구이며, 게임사 약관과 실제 제재 정책은 각 게임의 이용약관을 직접 확인하세요.</p>
+      </div>
+    </details>
+
+    <h2>자주 묻는 질문</h2>
+    <details class="acc">
+      <summary>실수령은 총매출의 몇 퍼센트인가요?</summary>
+      <div><p>게임 거래소 수수료 5%와 중개 수수료 5%를 빼면 약 90%가 남고, 출금 수수료(회당 1,000원)와 전기세를 빼면 실제로는 보통 <b>80~88%</b>입니다. 월매출이 클수록 출금 수수료 비중이 작아져 비율이 조금 올라갑니다.</p></div>
+    </details>
+    <details class="acc">
+      <summary>24시간 켜두면 한 달 전기세가 얼마인가요?</summary>
+      <div><p>250W 게이밍 데스크탑을 하루 24시간, 한 달 720시간 가동하면 <b>월 180kWh</b>이고, 2구간(214.6원/kWh) 기준 부가세·기금 포함 <b>약 4만 7천 원</b>입니다. 40W 미니PC라면 월 29kWh, <b>약 7,500원</b>입니다. 정확한 금액은 계산기에 소비전력과 가구 사용량을 넣어 확인하세요.</p></div>
+    </details>
+    <details class="acc">
+      <summary>계정 수를 늘리면 전기세도 늘어나나요?</summary>
+      <div><p>한 PC에서 멀티클라이언트로 여러 계정을 돌린다면 <b>PC 대수는 1대</b>로 두세요. 전기세는 PC 대수와 소비전력으로만 계산되기 때문에 계정이 늘어도 전기세는 그대로이고, 계정당 전기세 부담만 줄어듭니다. PC를 한 대 더 사서 켤 때만 대수를 2대로 바꿔 주세요.</p></div>
+    </details>
+    <details class="acc">
+      <summary>누진 3구간이면 전기세가 얼마나 더 드나요?</summary>
+      <div><p>3구간 단가는 307.3원/kWh로 1구간(120.0원)의 2.5배가 넘고 기본요금도 1,600원에서 7,300원으로 올라갑니다. 부가세·기금을 더하면 1kWh당 약 <b>366원</b>이라, 250W PC 24시간 가동 시 월 <b>6만 5천 원 이상</b>이 전기세로 나갑니다.</p></div>
+    </details>
+    <details class="acc">
+      <summary>손익분기 다이아는 어떻게 계산하나요?</summary>
+      <div><p>월 전기세를 30일로 나눈 하루 비용을, 수수료를 뺀 뒤 남는 비율(0.9 × 0.95)로 나누고 시세를 곱해 <b>전기세 본전 다이아</b>를 구합니다. 여기에 출금 수수료까지 더한 것이 <b>전체 손익분기</b>입니다.</p></div>
+    </details>
+
+    <h2>계산 기준과 출처</h2>
+    <ul class="refs">
+      <li><b>한국전력 주택용 전력(저압)</b> — 기본요금 910 / 1,600 / 7,300원, 전력량요금 120.0 / 214.6 / 307.3원(1kWh당). 전기공급약관 월간 요금표(2025.1.1 시행, 2026년 개정판 동일).</li>
+      <li><b>기후환경요금 9원/kWh, 연료비조정요금 5원/kWh</b> — 조정 단가는 분기별로 바뀌므로 고지서와 다를 수 있습니다.</li>
+      <li><b>부가가치세 10% + 전력산업기반기금 3.7%</b> — 전기요금계에 부과, 청구액은 10원 미만 절사.</li>
+      <li><b>2026년 최저임금 10,320원/시간</b> — 고용노동부 고시 제2025-47호(2026.1.1~12.31 적용).</li>
+      <li><b>중개 수수료</b> — 바로템·아이템베이·매니아 일반 판매 기준 5% + 출금 1,000원/회로 가정한 값이며, 등급·이벤트에 따라 달라집니다.</li>
+    </ul>
+    <p class="disclaimer">이 페이지의 계산 결과는 입력값에 따른 <b>참고용 추정치</b>입니다. 실제 전기요금은 계절(7~8월 하계 완화 구간), 복지할인, 에너지캐시백, 아파트 공용 전기 등에 따라 달라지고, 게임머니 시세와 플랫폼 수수료는 수시로 변동합니다. 투자·수익 판단의 최종 책임은 이용자에게 있습니다.</p>
+  </section>
+
+  <footer class="foot">
+    <p><b>쌀먹 계산기</b> — 오딘: 발할라 라이징 · 오딘Q: 발키리스콜 · 리니지M · 리니지W · 리니지2M · 나이트 크로우 · 로드나인</p>
+    <p class="tiny">무료 웹툴 · 설치 없이 브라우저에서 바로 사용 · 입력값은 이 기기에만 저장됩니다(서버 전송 없음)</p>
+  </footer>
+</div>
+
+<div class="stickybar" id="stickyBar" hidden>
+  <div>
+    <span>월 순수익</span>
+    <strong id="stickyNet">—</strong>
+  </div>
+  <button type="button" id="stickyGo">결과 보기</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
