@@ -206,6 +206,16 @@
   }
 
   /* ---------- 렌더: 결과 ---------- */
+  const ded = (v) => (Math.round(v) > 0 ? '−' + nf(Math.round(v)) + '원' : '0원');
+
+  function bepSub(dia, bep) {
+    if (!isFinite(bep) || !(dia > 0)) return '시세·수수료를 입력하세요';
+    if (dia < bep) return '현재 ' + nf(dia) + ' · 부족 ' + Math.round((1 - dia / bep) * 100) + '%';
+    const ratio = dia / bep;
+    if (ratio >= 5) return '현재 ' + nf(dia) + ' · 필요량의 ' + (ratio >= 10 ? Math.round(ratio) : ratio.toFixed(1)) + '배';
+    return '현재 ' + nf(dia) + ' · 여유 +' + Math.round((ratio - 1) * 100) + '%';
+  }
+
   function render() {
     const r = calc();
     const cur = r.currency;
@@ -231,10 +241,10 @@
     $('#costRate').textContent = r.costRate.toFixed(1) + '%';
 
     $('#bGross').textContent = nf(Math.round(r.gross)) + '원';
-    $('#bEx').textContent = '−' + nf(Math.round(r.exFee)) + '원';
-    $('#bBr').textContent = '−' + nf(Math.round(r.brFee)) + '원';
-    $('#bWd').textContent = '−' + nf(Math.round(r.wdFee)) + '원';
-    $('#bEl').textContent = '−' + nf(Math.round(r.elec)) + '원';
+    $('#bEx').textContent = ded(r.exFee);
+    $('#bBr').textContent = ded(r.brFee);
+    $('#bWd').textContent = ded(r.wdFee);
+    $('#bEl').textContent = ded(r.elec);
     $('#bNet').textContent = signed(r.net);
 
     const dia = r.diaDay;
@@ -242,12 +252,8 @@
     const bepA = Math.round(r.bepAll_dia);
     $('#bepDia').textContent = isFinite(bepE) ? nf(bepE) + ' ' + cur : '—';
     $('#bepAll').textContent = isFinite(bepA) ? nf(bepA) + ' ' + cur : '—';
-    $('#bepDiaSub').textContent = isFinite(bepE) && dia > 0
-      ? (dia >= bepE ? '현재 ' + nf(dia) + ' · 여유 ' + ((dia / bepE - 1) * 100).toFixed(0) + '%' : '현재 ' + nf(dia) + ' · 부족 ' + ((1 - dia / bepE) * 100).toFixed(0) + '%')
-      : '시세·수수료를 입력하세요';
-    $('#bepAllSub').textContent = isFinite(bepA) && dia > 0
-      ? (dia >= bepA ? '현재 ' + nf(dia) + ' · 여유 ' + ((dia / bepA - 1) * 100).toFixed(0) + '%' : '현재 ' + nf(dia) + ' · 부족 ' + ((1 - dia / bepA) * 100).toFixed(0) + '%')
-      : '시세·수수료를 입력하세요';
+    $('#bepDiaSub').textContent = bepSub(dia, bepE);
+    $('#bepAllSub').textContent = bepSub(dia, bepA);
 
     $('#stickyNet').textContent = signed(r.net);
     window.__lastResult = r;
@@ -403,10 +409,10 @@
       '· 시세 ' + nf(r.price) + '원 / ' + nf(r.unit) + cur,
       '',
       '월 총매출        ' + nf(Math.round(r.gross)) + '원',
-      '게임 거래소 ' + r.exPct + '%  −' + nf(Math.round(r.exFee)) + '원',
-      '중개 ' + brokerName() + ' ' + r.brPct + '%  −' + nf(Math.round(r.brFee)) + '원',
-      '출금 수수료 ' + r.wdCnt + '회  −' + nf(Math.round(r.wdFee)) + '원',
-      'PC 전기세 (' + r.pcW + 'W × ' + r.hours + 'h × ' + r.pcN + '대, ' + t.label + ')  −' + nf(Math.round(r.elec)) + '원',
+      '게임 거래소 ' + r.exPct + '%  ' + ded(r.exFee),
+      '중개 ' + brokerName() + ' ' + r.brPct + '%  ' + ded(r.brFee),
+      '출금 수수료 ' + r.wdCnt + '회  ' + ded(r.wdFee),
+      'PC 전기세 (' + r.pcW + 'W × ' + r.hours + 'h × ' + r.pcN + '대, ' + t.label + ')  ' + ded(r.elec),
       '────────────────────',
       '월 순수익        ' + signed(r.net),
       '· 일 ' + signed(r.perDay) + ' · 가동 1시간당 ' + signed(r.perHour),
