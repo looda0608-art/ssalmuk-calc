@@ -446,7 +446,7 @@
       '· 일 ' + signed(r.perDay) + ' · 가동 1시간당 ' + signed(r.perHour),
       '· 손익분기: 전기세 본전 ' + (isFinite(r.bepElec_dia) ? nf(Math.round(r.bepElec_dia)) : '-') + cur + '/일, 전체 ' + (isFinite(r.bepAll_dia) ? nf(Math.round(r.bepAll_dia)) : '-') + cur + '/일',
       '',
-      'https://looda0608-art.github.io/ssalmuk-calc/'
+      'https://loodatools.com/ssalmuk-calc/'
     ];
     return lines.join('\n');
   }

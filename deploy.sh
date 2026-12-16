@@ -5,7 +5,7 @@
 set -uo pipefail
 REPO="${1:-looda0608-art/ssalmuk-calc}"
 OWNER="${REPO%%/*}"; NAME="${REPO##*/}"
-URL="https://${OWNER}.github.io/${NAME}/"
+URL="https://loodatools.com/${NAME}/"
 
 echo "▶ 대상: ${REPO}"
 

@@ -2,7 +2,7 @@
 
 모바일 MMORPG **통합 쌀먹 순수익 계산기** — 게임머니 시세에서 인게임 거래소 수수료, 중개 플랫폼 수수료, 출금 수수료, PC 전기세(한전 주택용 누진)까지 모두 차감해 **월 실수령 순수익**과 **손익분기 다이아**를 계산하는 무료 웹툴입니다.
 
-- 배포 주소: https://looda0608-art.github.io/ssalmuk-calc/
+- 배포 주소: https://loodatools.com/ssalmuk-calc/
 - 순수 정적 페이지(HTML + CSS + JS, 외부 라이브러리·CDN·추적 스크립트 0개)
 - 입력값은 브라우저 `localStorage`에만 저장되며 서버로 전송되지 않습니다.
 
@@ -46,7 +46,7 @@ sitemap.xml         # 검색엔진 등록용 사이트맵
 ## 검색엔진 등록 (배포 후 1회)
 
 1. **Google Search Console** — <https://search.google.com/search-console>
-   - `URL 접두어` 방식으로 `https://looda0608-art.github.io/ssalmuk-calc/` 추가
+   - `URL 접두어` 방식으로 `https://loodatools.com/ssalmuk-calc/` 추가
    - 소유확인은 `HTML 태그` 방식이 가장 간단: 받은 `<meta name="google-site-verification" ...>` 값을 `index.html`의 주석 처리된 자리에 넣고 커밋 → 다시 확인
    - 등록 후 `Sitemaps`에 `sitemap.xml` 제출, `URL 검사` → `색인 생성 요청`
 2. **네이버 서치어드바이저** — <https://searchadvisor.naver.com>
@@ -58,7 +58,7 @@ sitemap.xml         # 검색엔진 등록용 사이트맵
 
 > 다계정 쌀먹할 때 전기세까지 빼면 얼마 남는지 계산하는 툴 만들어놨어요.
 > 게임 고르고 시세·계정 수만 넣으면 게임 수수료 5%, 바로템 5%+출금비, 한전 누진 전기세까지 다 빼서 월 실수령이랑 손익분기 다이아 나옵니다.
-> https://looda0608-art.github.io/ssalmuk-calc/
+> https://loodatools.com/ssalmuk-calc/
 
 ## 주의
 
