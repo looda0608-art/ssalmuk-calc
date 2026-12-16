@@ -143,7 +143,8 @@
         <div class="grid">
           <label class="field">
             <span>계정 1개당 일일 획득량 <em id="unitDia">(다이아)</em></span>
-            <input type="text" id="dailyDia" inputmode="numeric" autocomplete="off" value="3000">
+            <input type="text" id="dailyDia" inputmode="numeric" autocomplete="off" value="200">
+            <span class="sub">게임을 고르면 예시값이 들어갑니다. 실제 수급은 일일 퀘스트·던전·이벤트로 갈리니 본인 계정 값으로 바꿔 주세요.</span>
           </label>
 
           <div class="field">
@@ -163,14 +164,15 @@
 
           <label class="field">
             <span>시세 <em id="unitPriceLabel">1,000다이아당 (원)</em></span>
-            <input type="text" id="unitPrice" inputmode="numeric" autocomplete="off" value="4000">
+            <input type="text" id="unitPrice" inputmode="numeric" autocomplete="off" value="20000">
           </label>
 
           <div class="field">
-            <span>시세 단위</span>
+            <span>시세 단위 <em>거래 글에 적힌 기준 개수</em></span>
             <div class="seg" id="unitToggle">
+              <button type="button" data-unit="100" >100개당</button>
               <button type="button" data-unit="1000" class="on">1,000개당</button>
-              <button type="button" data-unit="100">100개당</button>
+              <button type="button" data-unit="10000">1만 개당</button>
             </div>
           </div>
 
@@ -185,7 +187,9 @@
             <span class="sub" id="diaMonth">월 270,000 다이아</span>
           </div>
         </div>
-        <p class="hint warn" id="priceHint">시세는 게임별 예시값입니다. 바로템·아이템베이 실제 시세로 바꿔 주세요.</p>
+        <p class="hint" id="priceMirror">→ 1,000다이아 20,000원 = 1만 다이아 200,000원</p>
+        <p class="hint" id="priceBasis">시세 기준: 리니지M 1,000다이아 20,491원 (2026-12-16 겜스닥·바로템 실거래)</p>
+        <p class="hint warn" id="priceHint">게임 프리셋 시세는 <b>2026-12-16 실거래 참고값</b>입니다. 서버·수량·시점에 따라 크게 달라지므로, 거래소에 올리기 전 실제 시세로 다시 넣어 주세요.</p>
       </section>
 
       <!-- 3. 중개 플랫폼 -->
@@ -348,6 +352,15 @@
     </div>
 
     <details class="acc" open>
+      <summary>게임별 예시 시세·수급량은 언제 기준인가요</summary>
+      <div>
+        <p>프리셋은 <b>2026-12-16 실거래 기준</b>입니다. 리니지M 1,000다이아 20,491원(겜스닥·바로템, 최근 30일 평균 19,543원), 오딘 1만 다이아 40,000~43,000원(이지오딘), 로드나인 1,000다이아 7,357원(겜스닥)입니다. 리니지W·리니지2M은 서버별 100다이아 1,000~1,800원대라 편차가 커서 중간값으로 넣었습니다.</p>
+        <p>일일 수급량도 게임별 <b>현실적인 예시</b>(무과금·소과금 계정 기준 하루 200~1,000다이아)로 넣어 두었습니다. 하루 3,000다이아처럼 크게 잡으면 월 매출이 실제와 10배 이상 벌어지니, 본인 계정의 실제 획득량을 넣는 것이 가장 정확합니다.</p>
+        <p>나이트 크로우는 최근 다이아 매물 표본이 거의 없고(2023년 1,000다이아 5,800~7,600원), 오딘Q는 2027-01-26 출시 예정이라 시세가 아직 없습니다. 이 두 게임은 <b>직접 입력</b>으로 쓰시는 것을 권합니다.</p>
+      </div>
+    </details>
+
+    <details class="acc">
       <summary>게임 거래소 수수료와 중개 수수료는 왜 두 번 떼나요?</summary>
       <div>
         <p>게임 안에서 다이아를 골드로 바꾸거나 거래소에 올릴 때 <b>게임사가 5%</b>를 가져갑니다. 그 다음 골드나 계정을 현금으로 사 가는 <b>중개 플랫폼(바로템·아이템베이·매니아)이 다시 5%</b>를 떼고, 정산금을 계좌로 받을 때 <b>출금 수수료 1,000원</b>이 붙습니다. 그래서 총매출 100만 원이면 실제로는 90만 원 남짓이 남고, 여기서 전기세를 빼면 80만 원대 후반이 됩니다.</p>
@@ -393,9 +406,10 @@
     </details>
 
     <details class="acc">
-      <summary>시세 단위(100개당 / 1,000개당)를 헷갈리지 않으려면</summary>
+      <summary>시세 단위(100개당 / 1,000개당 / 1만 개당)를 헷갈리지 않으려면</summary>
       <div>
-        <p>거래 글은 대부분 <b>1,000다이아당 얼마</b>로 씁니다. 오딘처럼 다이아가 비싼 게임은 <b>100다이아당</b>으로 적는 경우도 있어서, 단위를 잘못 넣으면 결과가 10배 차이 납니다. 시세를 넣기 전에 거래 글의 기준 개수를 꼭 확인하고, 계산기 상단의 <b>시세 단위</b> 토글을 그 기준에 맞춰 주세요.</p>
+        <p>리니지M·리니지W 거래 글은 보통 <b>1만 다이아당 얼마</b> 또는 <b>1,000다이아당 얼마</b>로 씁니다. 2026-12-16 기준 리니지M은 1,000다이아 약 2만 원, 1만 다이아 약 20만 원 선입니다. 오딘처럼 다이아 단가가 낮은 게임은 <b>100다이아당</b>으로 적기도 합니다.</p>
+        <p>단위를 잘못 넣으면 결과가 10배·100배 차이 나므로, 시세를 넣기 전에 거래 글의 기준 개수를 꼭 확인하고 위쪽 <b>시세 단위</b> 버튼을 그 기준에 맞춰 주세요. 시세 칸 아래에 <b>1,000다이아·1만 다이아 환산 금액</b>이 바로 나오니, 두 숫자를 거래 글과 눈으로 맞춰 보면 틀릴 일이 없습니다.</p>
       </div>
     </details>
 

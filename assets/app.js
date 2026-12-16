@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const STORE_KEY = 'ssalmuk-calc:v1';
+  const STORE_KEY = 'ssalmuk-calc:v2';
   const DAYS = 30;
   const MIN_WAGE_2026 = 10320;
   const CLIMATE = 9;   // 기후환경요금 원/kWh
@@ -17,15 +17,25 @@
     3: { basic: 7300, price: 307.3, label: '3구간' }
   };
 
+  /* 게임 프리셋 — 시세와 일일 수급량은 2026-12-16 실거래·공개 시세 기준 참고값.
+     거래 글 기준 단위(unit)와 그 단위당 가격(price)을 같이 맞춰 두어야 단위 혼동이 없다. */
   const GAMES = [
-    { id: 'odin',  label: '오딘',        full: '오딘: 발할라 라이징', unit: 1000, price: 4000, fee: 5 },
-    { id: 'odinq', label: '오딘Q',       full: '오딘Q: 발키리스콜',   unit: 1000, price: 2000, fee: 5 },
-    { id: 'linm',  label: '리니지M',     full: '리니지M',            unit: 1000, price: 1200, fee: 5 },
-    { id: 'linw',  label: '리니지W',     full: '리니지W',            unit: 1000, price: 1100, fee: 5 },
-    { id: 'lin2m', label: '리니지2M',    full: '리니지2M',           unit: 1000, price: 800,  fee: 5 },
-    { id: 'nc',    label: '나이트 크로우', full: '나이트 크로우',       unit: 1000, price: 2500, fee: 5 },
-    { id: 'ln',    label: '로드나인',     full: '로드나인',            unit: 1000, price: 1500, fee: 5 },
-    { id: 'custom', label: '직접 입력',   full: '직접 입력',           unit: 1000, price: 3000, fee: 5, custom: true }
+    { id: 'linm',  label: '리니지M',     full: '리니지M',            unit: 1000, price: 20000, daily: 200,  fee: 5,
+      basis: '시세 기준: 리니지M 1,000다이아 20,491원 · 1만 다이아 약 20만 원 (2026-12-16 겜스닥·바로템 실거래, 최근 30일 평균 19,543원)' },
+    { id: 'linw',  label: '리니지W',     full: '리니지W',            unit: 1000, price: 13000, daily: 300,  fee: 5, approx: true,
+      basis: '시세 기준: 리니지W 서버별 100다이아 990~1,680원 → 1,000다이아 약 1만~1만 7천 원 (중간값 적용, 서버 편차 큼)' },
+    { id: 'lin2m', label: '리니지2M',    full: '리니지2M',           unit: 1000, price: 17000, daily: 250,  fee: 5, approx: true,
+      basis: '시세 기준: 리니지2M 100다이아 1,700~1,800원대 → 1,000다이아 약 1만 7천 원 (아이템매니아 거래 기준)' },
+    { id: 'odin',  label: '오딘',        full: '오딘: 발할라 라이징', unit: 1000, price: 4100,  daily: 1000, fee: 5,
+      basis: '시세 기준: 오딘 1만 다이아 40,000~43,000원 → 1,000다이아 약 4,100원 (2026-12-16 이지오딘·아이템매니아)' },
+    { id: 'odinq', label: '오딘Q',       full: '오딘Q: 발키리스콜',   unit: 1000, price: 4100,  daily: 1000, fee: 5, approx: true,
+      basis: '2027-01-26 출시 예정이라 시세가 아직 없습니다. 원작 오딘 시세(1,000다이아 4,100원)로 임시 설정했으니 출시 후 직접 넣어 주세요.' },
+    { id: 'nc',    label: '나이트 크로우', full: '나이트 크로우',       unit: 1000, price: 6500,  daily: 400,  fee: 5, approx: true,
+      basis: '나이트 크로우는 최근 다이아 매물 표본이 거의 없습니다(2023년 1,000다이아 5,800~7,600원). 거래소에서 확인한 값을 직접 넣는 것을 권합니다.' },
+    { id: 'ln',    label: '로드나인',     full: '로드나인',            unit: 1000, price: 7400,  daily: 500,  fee: 5,
+      basis: '시세 기준: 로드나인 1,000다이아 7,357원 (2026-12-16 겜스닥)' },
+    { id: 'custom', label: '직접 입력',   full: '직접 입력',           unit: 1000, price: 10000, daily: 200,  fee: 5, custom: true,
+      basis: '직접 입력 — 거래소에서 확인한 시세와 본인 계정의 실제 일일 획득량을 넣으세요.' }
   ];
 
   const BROKERS = [
@@ -44,11 +54,11 @@
   ];
 
   const DEFAULTS = {
-    game: 'odin',
+    game: 'linm',
     currency: '다이아',
     unit: 1000,
-    price: 4000,
-    dailyDia: 3000,
+    price: 20000,
+    dailyDia: 200,
     accounts: 3,
     exchangeFee: 5,
     broker: 'barotem',
@@ -222,6 +232,14 @@
 
     $('#unitDia').textContent = '(' + cur + ')';
     $('#unitPriceLabel').textContent = nf(r.unit) + cur + '당 (원)';
+
+    /* 단위 혼동 방지 — 현재 입력을 1,000개·1만 개 기준으로 동시에 보여준다 */
+    const per1000 = r.unit > 0 ? (r.price / r.unit) * 1000 : 0;
+    const per10000 = r.unit > 0 ? (r.price / r.unit) * 10000 : 0;
+    const mirror = $('#priceMirror');
+    if (mirror) mirror.textContent = '→ 1,000' + cur + ' ' + nf(Math.round(per1000)) + '원 = 1만 ' + cur + ' ' + nf(Math.round(per10000)) + '원';
+    const basisEl = $('#priceBasis');
+    if (basisEl) basisEl.textContent = (r.game.approx ? '추정 · ' : '') + (r.game.basis || '');
     $('#diaDay').textContent = nf(r.diaDay) + ' ' + cur;
     $('#diaMonth').textContent = '월 ' + nf(r.diaMonth) + ' ' + cur;
     $('#withdrawTotal').textContent = won(r.wdFee);
@@ -268,6 +286,7 @@
     state.unit = g.unit;
     state.price = g.price;
     state.exchangeFee = g.fee;
+    if (g.daily) state.dailyDia = g.daily;
     if (g.custom) state.currency = state.currency || '다이아';
     renderChips();
     syncInputs();
@@ -370,8 +389,17 @@
     $('#unitToggle').addEventListener('click', (e) => {
       const b = e.target.closest('button[data-unit]');
       if (!b) return;
-      state.unit = Number(b.dataset.unit);
-      renderChips(); syncInputs(); render();
+      const oldUnit = Number(state.unit) || 1000;
+      const newUnit = Number(b.dataset.unit);
+      /* 단위만 바꿔서 결과가 10배 틀어지는 일을 막기 위해, 금액도 같은 의미로 환산한다 */
+      if (newUnit > 0 && oldUnit > 0 && newUnit !== oldUnit) {
+        const p = Number(state.price);
+        if (isFinite(p) && p > 0) state.price = Math.round((p / oldUnit) * newUnit);
+      }
+      state.unit = newUnit;
+      renderChips();
+      syncInputs();
+      render();
     });
 
     $('#hours').addEventListener('input', (e) => {
@@ -406,7 +434,7 @@
     const lines = [
       '[쌀먹 순수익 계산 · ' + r.game.full + ']',
       '· 계정 ' + r.acc + '개 × ' + nf(r.dailyDia) + cur + '/일 = ' + nf(r.diaDay) + cur + '/일 (월 ' + nf(r.diaMonth) + cur + ')',
-      '· 시세 ' + nf(r.price) + '원 / ' + nf(r.unit) + cur,
+      '· 시세 ' + nf(r.price) + '원 / ' + nf(r.unit) + cur + ' (1만 ' + cur + ' ' + nf(Math.round(r.unit > 0 ? (r.price / r.unit) * 10000 : 0)) + '원)',
       '',
       '월 총매출        ' + nf(Math.round(r.gross)) + '원',
       '게임 거래소 ' + r.exPct + '%  ' + ded(r.exFee),
