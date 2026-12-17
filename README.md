@@ -63,3 +63,26 @@ sitemap.xml         # 검색엔진 등록용 사이트맵
 ## 주의
 
 계산 결과는 입력값에 따른 참고용 추정치입니다. 실제 전기요금은 계절(7~8월 하계 완화 구간), 복지할인, 에너지캐시백, 아파트 공용 전기 등에 따라 달라지고, 게임머니 시세와 플랫폼 수수료는 수시로 변동합니다. 대부분의 게임은 계정 양도·현금 거래·다클라이언트를 약관에서 금지하며, 이 도구는 수익 구조 파악용입니다.
+
+---
+
+## 라이브 링크 · 허브
+
+**https://loodatools.com/ssalmuk-calc/** — 무가입·무료. 시세·계정 수·전기 사용량은 브라우저 안에서만 계산하고 서버로 보내지 않습니다(입력값은 `localStorage`에만 저장).
+
+[LoodaTools](https://loodatools.com/)의 일부입니다. [한국어 허브](https://loodatools.com/) · [English hub](https://loodatools.com/en/) · [소개](https://loodatools.com/about.html) · [개인정보처리방침](https://loodatools.com/privacy.html)
+
+## 함께 쓰는 계산기
+
+| 계산기 | 라이브 | 함께 보면 좋은 이유 |
+|---|---|---|
+| 디아2R 계산기 | https://loodatools.com/d2r-calc/ | 룬·아이템 시세와 거래 수수료 차감 실수령 |
+| 와우 골팟·스펙 캡 계산기 | https://loodatools.com/wow-calc/ | 골드 분배·현금 환산 |
+| 와우 본섭 계산기 | https://loodatools.com/wow-retail-calc/ | 손님팟 분배·경매장 수수료 |
+| 시급제·잔업 실수령액 | https://loodatools.com/life-calc/pay/ | 쌀먹 시간당 순수익을 시급·특근수당과 직접 비교 |
+
+## 검색 키워드
+
+**한국어:** 쌀먹 계산기, 게임머니 현금화 수익 계산, MMORPG 부업 수익, 오딘 쌀먹, 리니지M 쌀먹, 나이트크로우 쌀먹, 로드나인 쌀먹, 바로템 수수료, 아이템베이 수수료, 매니아 수수료, 한전 주택용 누진 전기세, 전기세 포함 순수익, 손익분기 다이아, 시간당 수익, 무가입 계산기
+
+**English:** MMORPG gold farming profit calculator, game money to cash net profit, Korean electricity bill tier calculator, broker fee net payout, gold farming side income, break-even diamonds, mobile game farming calculator, free no sign-up
