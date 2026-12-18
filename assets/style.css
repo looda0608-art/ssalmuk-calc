@@ -383,5 +383,7 @@ details[open]>summary::before{content:"−"}
    광고 높이를 미리 잡아 두어 삽입 시 레이아웃이 밀리지 않고(CLS),
    결과 카드·복사 버튼과 26px 이상 떨어져 오클릭 위험이 없습니다. */
 .ad-slot{display:block;margin:26px auto;text-align:center;clear:both}
+.ad-slot[hidden]{display:none}
+.ad-slot:empty{display:none}
 .ad-slot:not([hidden]){min-height:280px}
 @media(max-width:560px){.ad-slot:not([hidden]){min-height:250px}}
